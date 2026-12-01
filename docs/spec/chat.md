@@ -32,6 +32,8 @@ The DSS may answer with a form to fill in. The client sends it back filled
 in, or presses one of its buttons, such as Resend OTP. Chat passes both to the
 DSS unchanged; a press is the form sent back with `action` set and no values.
 A form always reaches the client with its buttons, `[]` when it has none.
+A field's `kind` passes through as the DSS sends it, so a new kind such as
+`date` needs no change here.
 
 ### Reading the DSS
 Chat is lenient here. New DSS fields, events and content types are ignored, so
@@ -72,6 +74,7 @@ can echo the user's words.
 - 2026-09-24 Always stream from the DSS, even for a JSON client.
 - 2026-09-24 Strict with the client, lenient with the DSS.
 - 2026-11-24 A button press is the `form` item with `action` set, not its own item.
+- 2026-12-01 A date field is `kind: "date"`, passed through as a string (DSS ADR-0027).
 
 ## Known gaps
 DSS failures do not yet map to the contract's codes (`503`, `429`, `413`,

@@ -108,6 +108,13 @@ def test_a_form_goes_out_in_camel_case_with_optional_rules_left_out() -> None:
                         required=False,
                         options=(FormOption(value="Kharif", label="Kharif"),),
                     ),
+                    FormField(
+                        name="case.filedOn",
+                        label="Case filed on",
+                        kind="date",
+                        required=True,
+                        pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    ),
                 ),
                 actions=(),
             ),
@@ -140,6 +147,13 @@ def test_a_form_goes_out_in_camel_case_with_optional_rules_left_out() -> None:
                     "kind": "select",
                     "required": False,
                     "options": [{"value": "Kharif", "label": "Kharif"}],
+                },
+                {
+                    "name": "case.filedOn",
+                    "label": "Case filed on",
+                    "kind": "date",
+                    "required": True,
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
                 },
             ],
             # Always sent, so the client never checks for the key.
