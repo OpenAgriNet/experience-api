@@ -419,7 +419,9 @@ A `form` item asks the farmer for details, such as for a grievance:
   "fields": [
     { "name": "applicantPhone", "label": "Phone", "kind": "text", "required": true, "pattern": "^[0-9]{10}$" },
     { "name": "season", "label": "Season", "kind": "select", "required": false,
-      "options": [{ "value": "Kharif", "label": "Kharif" }] }
+      "options": [{ "value": "Kharif", "label": "Kharif" }] },
+    { "name": "case.filedOn", "label": "Case filed on", "kind": "date", "required": true,
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
   ],
   "actions": []
 }
@@ -429,7 +431,7 @@ A `form` item asks the farmer for details, such as for a grievance:
 |---|:--:|---|
 | `formId` | Yes | Names this one form |
 | `context` | Yes | Opaque. The client keeps it as received |
-| `fields[].name`, `label`, `kind`, `required` | Yes | `kind` is `text`, `textarea`, `select` or `secret` today; an open set |
+| `fields[].name`, `label`, `kind`, `required` | Yes | `kind` is `text`, `textarea`, `select`, `secret` or `date` today; an open set (§5.3). A `date` is sent back as `YYYY-MM-DD` and always has a `pattern` |
 | `fields[].pattern`, `minLength`, `maxLength` | No | Present only when the field has the rule |
 | `fields[].options` | No | `{ value, label }`. Present only for a `select` |
 | `actions` | Yes, may be `[]` | Buttons beside submit: `{ name, label }`, `label` in the user's language. `name` is an open set; today only `resend_init` (Resend OTP, on an OTP form) |
@@ -485,7 +487,8 @@ through untouched.
 The client branches on exactly two things:
 
 1. **`content[].type`** — `text` or `refusal` for styling; `form` to draw a
-   form and its `actions`; `form_error` to reopen a sent form.
+   form and its `actions`; `form_error` to reopen a sent form. Show a field
+   of an unknown `kind` as a text box.
 2. **`error`** — present means the turn failed: show Retry when
    `error.retryable` is true, and keep the turn out of history.
 
@@ -750,6 +753,7 @@ Sample DSS streams, one per outcome: `dss-stream/` in the parked fixtures
 | §4 | No `channel`; the channel was fixed per deployment | Optional `channel`, `web` only; missing means the deployment default | One API can serve more than one channel (#192) |
 | §7 | No sender in `context` | `context.senderId` from API config | The DSS can tell network participants apart (#192) |
 | §4.3, §5.2, §7 | A `form` had no buttons; `content` took only a filled form | A `form` carries `actions`; a `form` in `content` may name a pressed button in `action`, with no values, and goes to the DSS unchanged | Resend OTP (DSS ADR-0026, engineering-tracker#209) |
+| §5.2, §5.3 | `kind` is `text`, `textarea`, `select` or `secret` | Adds `date`, sent back as `YYYY-MM-DD`, always with a `pattern`; a field of an unknown `kind` is shown as a text box | A date picker for dates such as PM-KISAN's filing date (DSS ADR-0027, engineering-tracker#198) |
 
 ## 9. What changes in this client *(web client only)*
 

@@ -10,6 +10,7 @@ All notable changes to this project are recorded here, in the format of
 - `EXPERIENCE_API_DSS_MODE` and the fake DSS mode. The API always calls the DSS; the fake is now a test double only.
 
 ### Added
+- A form field may have `kind: "date"`: a date, sent back as `YYYY-MM-DD`. It passes through unchanged (DSS ADR-0027).
 - A form's buttons (`actions`, such as Resend OTP) reach the client; a pressed button is the `form` sent back with `action` set, and goes to the DSS unchanged.
 - A filled form sent back as `content` in place of `query`, passed to the DSS; a `form_error` item in the answer hands it back.
 - A `form` item in the answer: a form the DSS offers reaches the client instead of being dropped.
