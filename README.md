@@ -117,3 +117,12 @@ uv run pre-commit install --hook-type pre-commit --hook-type pre-push
 - [`docs/ADR/`](./docs/ADR): accepted decisions; ADR-0001 is the architecture
 - [`CLAUDE.md`](./CLAUDE.md): layout, stack, test tiers
 - [`CONVENTIONS.md`](./CONVENTIONS.md): naming, commits, PRs
+
+
+
+## License
+
+Copyright (c) Centre for Open Societal Systems (COSS).
+
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+See LICENSE for the full text.
